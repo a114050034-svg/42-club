@@ -4,21 +4,21 @@
    ========================================================================== */
 
 :root {
-  /* 3 大核心品牌色票 */
+  /* 核心品牌與背景色票 */
   --color-primary: #38BDF8;      /* 主色：蘇打天藍 */
   --color-secondary: #1D4ED8;    /* 輔助色：深海應援藍 */
-  --color-surface: #F8FAFC;      /* 基底色：雲朵冰白 */
+  --color-surface: #ADD8E6;      /* 整體網頁背景色：粉嫩晴空藍 */
 
-  /* 衍生文字、明亮淺色配置與功能語意色 */
-  --color-hero-bg: #E0F2FE;      /* Hero 明亮蘇打淺藍底 */
-  --color-hero-card: #FFFFFF;    /* Hero 內部浮起純白卡片 */
-  --color-footer-bg: #EFF6FF;    /* Footer 明亮淺藍底 */
-  --color-card-bg: #FFFFFF;      /* 應援小卡白底 */
+  /* 衍生文字、#F0FFFF 框體與功能語意色 */
+  --color-hero-bg: #F0FFFF;      /* Hero 上緣漸層亮色 */
+  --color-hero-card: #F0FFFF;    /* Hero 展示框背景 */
+  --color-footer-bg: rgba(240, 255, 255, 0.55); /* Footer 柔和冰藍底 */
+  --color-card-bg: #F0FFFF;      /* 卡片與框體：冰晶淺青白 */
   --color-text: #0F172A;         /* 主要深色內文 */
-  --color-text-muted: #475569;   /* 次要輔助說明文字 */
+  --color-text-muted: #334155;   /* 次要輔助說明文字 */
   --color-text-light: #334155;   /* 次級導覽／頁尾深灰藍文字 */
-  --color-border: #E2E8F0;       /* 卡片與輸入框細邊框 */
-  --color-primary-soft: #E0F2FE; /* 蘇打天藍柔底 */
+  --color-border: rgba(15, 23, 42, 0.14); /* 卡片與輸入框細邊框 */
+  --color-primary-soft: #F0FFFF; /* 標籤與柔底框 */
   --color-danger: #DC2626;       /* 違規／極端言論警示紅 */
   --color-danger-bg: #FEF2F2;    /* 警示框淺紅底 */
   --color-success: #16A34A;      /* 驗證通過／安全發言提示綠 */
@@ -101,7 +101,7 @@ a:hover {
 }
 
 .section--alt {
-  background-color: #EFF6FF;
+  background-color: rgba(240, 255, 255, 0.45);
 }
 
 .section__header {
@@ -143,7 +143,7 @@ a:hover {
   position: sticky;
   top: 0;
   z-index: 100;
-  background-color: rgba(255, 255, 255, 0.94);
+  background-color: rgba(240, 255, 255, 0.92);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--color-border);
 }
@@ -272,24 +272,24 @@ a:hover {
 }
 
 .btn--secondary {
-  background-color: #FFFFFF;
+  background-color: var(--color-card-bg);
   border-color: var(--color-secondary);
   color: var(--color-secondary);
 }
 
 .btn--secondary:hover:not(:disabled) {
-  background-color: var(--color-primary-soft);
+  background-color: #FFFFFF;
   color: var(--color-secondary);
 }
 
 .btn--outline {
-  background-color: #FFFFFF;
+  background-color: var(--color-card-bg);
   border-color: var(--color-secondary);
   color: var(--color-secondary);
 }
 
 .btn--outline:hover:not(:disabled) {
-  background-color: var(--color-primary-soft);
+  background-color: #FFFFFF;
   color: var(--color-secondary);
 }
 
@@ -311,7 +311,7 @@ a:hover {
 }
 
 .badge--glow {
-  background-color: #FFFFFF;
+  background-color: var(--color-card-bg);
   color: var(--color-secondary);
   border: 1px solid rgba(56, 189, 248, 0.7);
   box-shadow: 0 2px 10px rgba(56, 189, 248, 0.18);
@@ -381,7 +381,7 @@ a:hover {
 .hero__trust-list li {
   padding: 0.4rem 0.85rem;
   border-radius: var(--radius-pill);
-  background-color: #FFFFFF;
+  background-color: var(--color-card-bg);
   border: 1px solid var(--color-border);
   font-size: 0.88rem;
   font-weight: 600;
@@ -407,7 +407,7 @@ a:hover {
 }
 
 .page-banner {
-  background: linear-gradient(180deg, #E0F2FE 0%, var(--color-surface) 100%);
+  background: linear-gradient(180deg, #F0FFFF 0%, var(--color-surface) 100%);
   padding: 3.25rem 0 2.25rem;
   border-bottom: 1px solid var(--color-border);
   text-align: center;
@@ -625,7 +625,7 @@ a:hover {
   gap: 0.7rem;
   padding: 0.85rem 1rem;
   border-radius: 12px;
-  background-color: #FFFFFF;
+  background-color: var(--color-card-bg);
   border: 1px solid #FECACA;
 }
 
@@ -828,7 +828,7 @@ textarea.form-control {
 .thread-item {
   padding: 0.9rem 1rem;
   border-radius: 12px;
-  background-color: var(--color-surface);
+  background-color: #FFFFFF;
   border: 1px solid var(--color-border);
 }
 
@@ -837,7 +837,7 @@ textarea.form-control {
   padding: 1.15rem;
   border-radius: 14px;
   border: 1.5px solid var(--color-border);
-  background-color: var(--color-surface);
+  background-color: #FFFFFF;
   margin-bottom: 1rem;
 }
 
@@ -1025,7 +1025,7 @@ textarea.form-control {
     right: 0;
     flex-direction: column;
     align-items: stretch;
-    background-color: #FFFFFF;
+    background-color: var(--color-card-bg);
     padding: 1rem;
     border-radius: 0 0 16px 16px;
     border-bottom: 1px solid var(--color-border);

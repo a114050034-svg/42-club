@@ -52,24 +52,24 @@
 - **字體搭配 (Typography)**：
   - **全站正體中文無襯線堆疊**：`"Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, -apple-system, sans-serif`（兼顧跨平台閱讀清晰度與零外部字型載入阻塞）。
   - **層級與數字規範**：主標題採 `font-weight: 800–900` 搭配 `clamp()` 響應式縮放（Hero `2rem ~ 3.1rem`、區塊標題 `1.6rem ~ 2.25rem`）；內文行高 `1.65`；驗證倒數計時器與字數統計強制使用 `font-variant-numeric: tabular-nums` 等寬數字避免跳動。
-- **明暗配置**：「**全站明亮淺色底**」——Hero 主視覺區採蘇打淺藍漸層（`#E0F2FE` 過渡至 `#F8FAFC`）搭配 `#0F172A` 高對比深色文字與純白應援展示卡；其餘所有內頁、導覽列與頁尾亦統一維持明亮淺色系，呈現輕盈清爽、零壓迫感的追星氛圍。
+- **明暗配置**：「**全站明亮淺色底（#ADD8E6 ＋ #F0FFFF）**」——整體網頁以粉嫩晴空藍（`#ADD8E6`）為全站基底背景，搭配冰晶淺青白（`#F0FFFF`）作為應援卡片、展示框與浮起區塊底色，呈現輕盈清爽、零壓迫感的追星氛圍。
 - **卡片與元件氣質**：「**大圓角應援小卡風**」——卡片統一採 `16px` 大圓角、柔和微陰影、具貼紙／徽章標籤視覺感。
 
 ### 3.2 核心 HEX 色票與 `:root` CSS 變數規範
 ```css
 :root {
-  /* 3 大核心品牌色票 */
+  /* 核心品牌與背景色票 */
   --color-primary: #38BDF8;      /* 主色：蘇打天藍（主 CTA 按鈕、品牌亮點、Active 標示） */
   --color-secondary: #1D4ED8;    /* 輔助色：深海應援藍（重點標題、Hover 狀態、徽章） */
-  --color-surface: #F8FAFC;      /* 基底色：雲朵冰白（全站內頁乾淨底色） */
+  --color-surface: #ADD8E6;      /* 整體基底色：粉嫩晴空藍（全站網頁背景色） */
 
-  /* 衍生文字、明亮淺色配置與功能語意色 */
-  --color-hero-bg: #E0F2FE;      /* Hero 明亮蘇打淺藍底 */
-  --color-footer-bg: #EFF6FF;    /* Footer 明亮淺藍底 */
-  --color-card-bg: #FFFFFF;      /* 應援小卡白底 */
+  /* 衍生文字、#F0FFFF 框體與功能語意色 */
+  --color-hero-bg: #F0FFFF;      /* Hero 上緣漸層亮色 */
+  --color-footer-bg: rgba(240, 255, 255, 0.55); /* Footer 柔和冰藍底 */
+  --color-card-bg: #F0FFFF;      /* 應援小卡與部分框體底色：冰晶淺青白 */
   --color-text: #0F172A;         /* 主要深色內文 */
-  --color-text-muted: #475569;   /* 次要輔助說明文字 */
-  --color-border: #E2E8F0;       /* 卡片與輸入框細邊框 */
+  --color-text-muted: #334155;   /* 次要輔助說明文字 */
+  --color-border: rgba(15, 23, 42, 0.14); /* 卡片與輸入框細邊框 */
   --color-danger: #DC2626;       /* 違規／極端言論警示紅 */
   --color-danger-bg: #FEF2F2;    /* 警示框淺紅底 */
   --color-success: #16A34A;      /* 驗證通過／安全發言提示綠 */
@@ -118,7 +118,7 @@
 
 ### 4.1 頁面 1：`index.html`（首頁）
 由上至下嚴格依以下區塊順序編排：
-1. **Hero 明亮蘇打淺藍主視覺區 (`#E0F2FE` → `#F8FAFC`)**：
+1. **Hero 明亮粉藍主視覺區 (`#F0FFFF` → `#ADD8E6`)**：
    - 品牌徽章標籤（`TWS × 42 ONLY`）與核心主標語（主打 `247withus！`）。
    - 247withus！42club 核心訴求簡述（單一粉籍、隨機粉絲知識審核、資深 42 共管）。
    - Primary CTA「**立即申請加入 42club**」（導向 `contact.html`）＋ Secondary CTA「**測出你的 42 契合夥伴**」（導向 `services.html`）。
