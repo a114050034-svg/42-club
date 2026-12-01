@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>聯絡方式與入會註冊｜42club</title>
+  <meta name="description" content="完成 42club 隨機粉絲知識驗證並註冊個人應援檔案，或透過一般聯繫／違規檢舉表單與常見問題 FAQ 聯繫管理團隊。">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a href="index.html" class="brand-logo">
+        <span class="brand-logo__mark" aria-hidden="true">42</span>
+        <span>42club</span>
+      </a>
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="開啟導覽選單">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+      <nav aria-label="主要導覽">
+        <ul id="primary-nav" class="nav-links">
+          <li><a href="index.html">首頁</a></li>
+          <li><a href="team.html">專業團隊</a></li>
+          <li><a href="services.html">服務項目</a></li>
+          <li><a href="contact.html" class="active" aria-current="page">聯絡方式</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-banner" aria-labelledby="contact-banner-title">
+      <div class="container">
+        <span class="section__eyebrow">MEMBERSHIP &amp; CONTACT</span>
+        <h1 id="contact-banner-title" class="page-banner__title">入會註冊驗證與管理員聯繫中心</h1>
+        <p class="page-banner__desc">
+          請先通過階段 A 的隨機 3 題 42 知識驗證，即可解鎖階段 B 個人檔案建立；下方亦提供一般聯繫、違規檢舉與常見問題 FAQ。
+        </p>
+      </div>
+    </section>
+
+    <!-- 區塊一：42club 入會註冊申請（兩階段） -->
+    <section class="section" aria-labelledby="register-heading">
+      <div class="container">
+        <header class="section__header">
+          <span class="section__eyebrow">STEP A → STEP B</span>
+          <h2 id="register-heading" class="section__title">42club 會員入會註冊</h2>
+          <p class="section__desc">
+            為了防止路人與黑粉混入，系統會從 50 題知識庫架構中隨機抽出 3 題。每輪有 3 次改錯機會，錯誤達上限將依序觸發 10 分鐘冷卻與 24 小時鎖定。
+          </p>
+        </header>
+
+        <div class="grid grid--2" style="align-items: start;">
+          <!-- 階段 A：粉絲知識隨機驗證 -->
+          <article class="card card--flat" aria-labelledby="quiz-heading">
+            <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 1rem;">
+              <h3 id="quiz-heading" class="card__title" style="margin: 0;">階段 A：42 粉絲知識驗證</h3>
+              <span id="quiz-attempts-badge" class="badge">剩餘改錯次數：3 / 3</span>
+            </div>
+
+            <div id="quiz-status-banner" class="alert-box alert-box--info" style="margin-top: 0; margin-bottom: 1rem;">
+              請完成下方隨機抽取的 3 道題目。注意：<strong>一天最多只能重新挑戰 2 次</strong>，失敗達上限將鎖定 24 小時。
+            </div>
+
+            <div id="quiz-lock-panel" class="alert-box alert-box--danger" hidden style="margin-bottom: 1rem;"></div>
+
+            <form id="quiz-form">
+              <div id="quiz-questions-container"></div>
+              <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center;">
+                <button type="submit" id="quiz-submit-btn" class="btn btn--primary">送出知識驗證</button>
+                <button type="button" id="quiz-redraw-btn" class="btn btn--outline btn--sm" hidden>重新抽 3 題挑戰</button>
+              </div>
+            </form>
+
+            <div style="margin-top: 1.25rem; padding-top: 0.9rem; border-top: 1px dashed var(--color-border); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem; font-size: 0.82rem; color: var(--color-text-muted);">
+              <span>※ 純前端 <code>localStorage</code> 示範防護機制，正式上線須搭配後端 API 驗證。</span>
+              <button type="button" id="quiz-demo-reset" style="background: none; border: 0; color: var(--color-secondary); text-decoration: underline; cursor: pointer; font-size: 0.82rem; padding: 0;">
+                [預覽測試用：重置冷卻與驗證狀態]
+              </button>
+            </div>
+          </article>
+
+          <!-- 階段 B：個人檔案與入會表單 -->
+          <article class="card card--flat" aria-labelledby="profile-form-heading">
+            <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 1rem;">
+              <h3 id="profile-form-heading" class="card__title" style="margin: 0;">階段 B：建立個人 42 應援檔案</h3>
+              <span id="profile-lock-badge" class="badge badge--danger">需先通過階段 A 驗證</span>
+            </div>
+
+            <div id="profile-locked-notice" class="alert-box alert-box--warning" style="margin-top: 0; margin-bottom: 1rem;">
+              請先完成左側「階段 A：42 粉絲知識驗證」，通過後表單將立即自動解鎖填寫。
+            </div>
+
+            <form id="register-form" class="is-locked">
+              <div class="form-group">
+                <label for="reg-nickname" class="form-label">暱稱<span class="form-required">*</span></label>
+                <input type="text" id="reg-nickname" name="nickname" class="form-control" placeholder="例如：小藍雲朵" required>
+              </div>
+
+              <div class="form-group">
+                <label for="reg-social-handle" class="form-label">社群聯絡帳號（IG / FB / Threads 擇一）<span class="form-required">*</span></label>
+                <div class="form-inline-row">
+                  <select id="reg-social-platform" name="socialPlatform" class="form-control" aria-label="選擇社群平台">
+                    <option value="IG">Instagram (IG)</option>
+                    <option value="Threads">Threads</option>
+                    <option value="FB">Facebook (FB)</option>
+                  </select>
+                  <input type="text" id="reg-social-handle" name="socialHandle" class="form-control" placeholder="@your_account 或帳號名稱" required>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="reg-bias" class="form-label">本命成員<span class="form-required">*</span></label>
+                <select id="reg-bias" name="bias" class="form-control" required>
+                  <option value="">請選擇你的本命成員</option>
+                  <option value="申惟 (SHINYU)">申惟 (SHINYU)</option>
+                  <option value="金道勳 (DOHOON)">金道勳 (DOHOON)</option>
+                  <option value="崔英宰 (YOUNGJAE)">崔英宰 (YOUNGJAE)</option>
+                  <option value="韓振 (HANJIN)">韓振 (HANJIN)</option>
+                  <option value="韓志薫 (JIHOON)">韓志薫 (JIHOON)</option>
+                  <option value="李炅潣 (KYUNGMIN)">李炅潣 (KYUNGMIN)</option>
+                  <option value="全團都愛 (All 42)">全團都愛 (All 42)</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="reg-reason" class="form-label">入坑原因<span class="form-required">*</span></label>
+                <textarea id="reg-reason" name="reason" class="form-control" placeholder="分享讓你正式成為 42 的舞台、歌聲或瞬間..." required></textarea>
+              </div>
+
+              <div class="form-group">
+                <span class="form-label">喜好物料（可複選）</span>
+                <div class="checkbox-grid">
+                  <label class="choice-chip"><input type="checkbox" name="regMaterials" value="舞台直拍"><span>舞台直拍</span></label>
+                  <label class="choice-chip"><input type="checkbox" name="regMaterials" value="團綜節目"><span>團綜節目</span></label>
+                  <label class="choice-chip"><input type="checkbox" name="regMaterials" value="個人直播"><span>個人直播</span></label>
+                  <label class="choice-chip"><input type="checkbox" name="regMaterials" value="音樂專輯"><span>音樂專輯</span></label>
+                  <label class="choice-chip"><input type="checkbox" name="regMaterials" value="線下應援"><span>線下應援</span></label>
+                  <label class="choice-chip"><input type="checkbox" name="regMaterials" value="其他"><span>其他</span></label>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">喜愛的物料分享連結（選填，供其他 42 觀看）</label>
+                <div id="material-url-list" class="url-list">
+                  <div class="url-row">
+                    <input type="url" name="materialUrls" class="form-control" placeholder="https://www.youtube.com/watch?v=...">
+                  </div>
+                </div>
+                <button type="button" id="add-url-btn" class="btn btn--outline btn--sm" style="margin-top: 0.6rem;">＋ 再新增一筆物料連結</button>
+              </div>
+
+              <div class="form-group">
+                <label for="reg-goal" class="form-label">希望在這個網站得到什麼？<span class="form-required">*</span></label>
+                <textarea id="reg-goal" name="expectation" class="form-control" placeholder="例如：想找能一起討論舞台、交換線下應援資訊的禮貌夥伴..." required></textarea>
+              </div>
+
+              <div class="form-group">
+                <label for="reg-bio" class="form-label">其他自我介紹（限 300 字內）</label>
+                <textarea id="reg-bio" name="bio" class="form-control" maxlength="300" placeholder="可自由補充常出沒地區、追星習慣或想對未來朋友說的話..."></textarea>
+                <div class="char-counter">
+                  <span>最多 300 字</span>
+                  <span id="reg-bio-count">0 / 300</span>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <div class="alert-box alert-box--danger" style="margin-top: 0; margin-bottom: 0.75rem;">
+                  <strong>社群公約必讀摘要：</strong>進入 42club 後，嚴禁他團拉踩、人身攻擊、惡意黑稱或刷屏廣告；若違反規範，帳號可能被處以禁言一天以上。
+                </div>
+                <label style="display: flex; align-items: flex-start; gap: 0.6rem; cursor: pointer; font-weight: 600;">
+                  <input type="checkbox" id="reg-agree" required style="margin-top: 0.25rem;">
+                  <span>我已詳閱並同意遵守 42club 社群規範，願意以禮貌與善意和其他 42 交流。<span class="form-required">*</span></span>
+                </label>
+              </div>
+
+              <button type="submit" class="btn btn--primary" style="width: 100%;">送出入會申請並產生 42 小卡</button>
+            </form>
+
+            <div id="register-receipt" class="demo-output" aria-live="polite"></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 區塊二：一般聯繫（管理員回覆）／違規檢舉表單 -->
+    <section id="contact-report" class="section section--alt" aria-labelledby="report-heading">
+      <div class="container">
+        <header class="section__header">
+          <span class="section__eyebrow">CONTACT &amp; REPORT</span>
+          <h2 id="report-heading" class="section__title">一般聯繫與違規檢舉表單</h2>
+          <p class="section__desc">
+            不論是想給管理團隊建議、對系統提示申訴，或舉報不友善言論，我們都會由專責管理員盡速回覆。
+          </p>
+        </header>
+
+        <div class="card card--flat" style="max-width: 780px; margin: 0 auto;">
+          <form id="report-form">
+            <div class="form-group">
+              <label for="report-type" class="form-label">聯繫類型<span class="form-required">*</span></label>
+              <select id="report-type" name="type" class="form-control" required>
+                <option value="一般聯繫">一般問題詢問／網站建議（管理員回覆）</option>
+                <option value="違規檢舉">違規言論／引戰帳號檢舉</option>
+                <option value="禁言申訴">系統誤判警示或禁言申訴</option>
+              </select>
+            </div>
+
+            <div class="grid grid--2">
+              <div class="form-group">
+                <label for="report-name" class="form-label">你的暱稱<span class="form-required">*</span></label>
+                <input type="text" id="report-name" class="form-control" placeholder="請輸入暱稱" required>
+              </div>
+
+              <div class="form-group">
+                <label for="report-reply" class="form-label">管理員回覆聯繫方式<span class="form-required">*</span></label>
+                <input type="text" id="report-reply" class="form-control" placeholder="例如：IG @name 或 Email" required>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="report-detail" class="form-label">詳細說明<span class="form-required">*</span></label>
+              <textarea id="report-detail" class="form-control" placeholder="請簡述問題經過、建議內容，或提供違規發言的時間與對象..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn btn--primary">送出給管理員</button>
+          </form>
+
+          <div id="report-feedback" class="demo-output" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 區塊三：常見問題 FAQ（手風琴） -->
+    <section id="faq" class="section" aria-labelledby="faq-heading">
+      <div class="container" style="max-width: 860px;">
+        <header class="section__header">
+          <span class="section__eyebrow">FAQ</span>
+          <h2 id="faq-heading" class="section__title">常見問題</h2>
+        </header>
+
+        <div class="faq-list">
+          <article class="faq-item">
+            <h3>
+              <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-panel-1">
+                <span>知識驗證答錯太多次被鎖定 10 分鐘或 24 小時怎麼辦？</span>
+                <span class="faq-trigger__icon" aria-hidden="true">+</span>
+              </button>
+            </h3>
+            <div id="faq-panel-1" class="faq-panel" hidden>
+              這是為了防止非粉絲洗帳號或惡意測試題庫的保護機制。單輪 3 次改錯機會用完後會進入 10 分鐘冷卻；若當天兩次挑戰機會皆未通過，系統將鎖定 24 小時，建議先回頭複習 TWS 基礎資料後於隔日同時段後再行作答。
+            </div>
+          </article>
+
+          <article class="faq-item">
+            <h3>
+              <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-panel-2">
+                <span>送出入會申請表單後，管理團隊大概要審核多久？</span>
+                <span class="faq-trigger__icon" aria-hidden="true">+</span>
+              </button>
+            </h3>
+            <div id="faq-panel-2" class="faq-panel" hidden>
+              正式營運期間，由「小藍氣泡」與管理員輪流於每日午間與晚間巡邏時段覆核申請，通常會在 24 小時內透過你留下的 IG / FB / Threads 帳號通知審核結果。
+            </div>
+          </article>
+
+          <article class="faq-item">
+            <h3>
+              <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-panel-3">
+                <span>看到有人語帶陰陽怪氣或繞過關鍵字引戰，該如何檢舉？</span>
+                <span class="faq-trigger__icon" aria-hidden="true">+</span>
+              </button>
+            </h3>
+            <div id="faq-panel-3" class="faq-panel" hidden>
+              請直接前往本頁「一般聯繫與違規檢舉表單」，選擇「違規言論／引戰帳號檢舉」並附上對方暱稱與截圖時間點，秩序管理員確認違規後將給予警示或禁言一天以上處分。
+            </div>
+          </article>
+
+          <article class="faq-item">
+            <h3>
+              <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-panel-4">
+                <span>喜愛的物料分享連結可以放什麼內容？</span>
+                <span class="faq-trigger__icon" aria-hidden="true">+</span>
+              </button>
+            </h3>
+            <div id="faq-panel-4" class="faq-panel" hidden>
+              歡迎附上官方 YouTube 舞台直拍、TWS 團綜正片、官方直播切片或合規應援整理文連結（須為 <code>http://</code> 或 <code>https://</code> 開頭的公開安全網址），切勿張貼未經授權付費內容或商業導購網址。
+            </div>
+          </article>
+
+          <article class="faq-item">
+            <h3>
+              <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-panel-5">
+                <span>目前網站的互動配對與驗證資料會儲存在哪裡？</span>
+                <span class="faq-trigger__icon" aria-hidden="true">+</span>
+              </button>
+            </h3>
+            <div id="faq-panel-5" class="faq-panel" hidden>
+              現階段 42club 為純前端靜態形象官網與互動原型展示，所有測驗冷卻紀錄僅儲存於你本機瀏覽器的 <code>localStorage</code> 中，表單送出後亦僅於畫面呈現模擬回執卡，不會傳送或外洩至任何外部伺服器。
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2 class="footer-title">42club</h2>
+          <p style="margin: 0;">
+            專為韓國男團 TWS 粉絲（42）設計的單一粉籍純淨交流平台形象官網。守住秩序與禮貌，把時間留給喜歡 TWS 的快樂。
+          </p>
+        </div>
+        <div>
+          <h2 class="footer-title">網站導覽</h2>
+          <ul class="footer-links">
+            <li><a href="index.html">首頁</a></li>
+            <li><a href="team.html">專業團隊</a></li>
+            <li><a href="services.html">服務項目與 Demo</a></li>
+            <li><a href="contact.html">入會註冊與聯絡</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-title">快速入口</h2>
+          <ul class="footer-links">
+            <li><a href="services.html#matcher-demo">42 契合夥伴配對</a></li>
+            <li><a href="services.html#moderation-demo">極端言論警示體驗</a></li>
+            <li><a href="contact.html#contact-report">違規檢舉與申訴</a></li>
+            <li><a href="contact.html#faq">常見問題 FAQ</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 42club — Made by 42, for 42.</span>
+        <span>純原生 HTML5 + CSS3 + Vanilla JavaScript 建置</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

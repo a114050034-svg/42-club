@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>服務項目與互動 Demo｜42club</title>
+  <meta name="description" content="探索 42club 五大核心功能，並親手試玩純前端 42 契合夥伴配對模擬器與極端言論即時警示器。">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a href="index.html" class="brand-logo">
+        <span class="brand-logo__mark" aria-hidden="true">42</span>
+        <span>42club</span>
+      </a>
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="開啟導覽選單">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+      <nav aria-label="主要導覽">
+        <ul id="primary-nav" class="nav-links">
+          <li><a href="index.html">首頁</a></li>
+          <li><a href="team.html">專業團隊</a></li>
+          <li><a href="services.html" class="active" aria-current="page">服務項目</a></li>
+          <li><a href="contact.html">聯絡方式</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-banner" aria-labelledby="services-banner-title">
+      <div class="container">
+        <span class="section__eyebrow">PLATFORM FEATURES &amp; INTERACTIVE DEMO</span>
+        <h1 id="services-banner-title" class="page-banner__title">五大核心功能與即時互動體驗</h1>
+        <p class="page-banner__desc">
+          不用靠想像！在正式註冊成為 42club 成員前，先在這裡實際操作「同好契合配對」與「極端言論紅框即時預警」。
+        </p>
+      </div>
+    </section>
+
+    <!-- 1. 五大核心服務介紹 -->
+    <section class="section" aria-labelledby="core-features-heading">
+      <div class="container">
+        <header class="section__header">
+          <h2 id="core-features-heading" class="section__title">為 42 量身打造的五大社群體驗</h2>
+        </header>
+
+        <div class="grid grid--3">
+          <article class="card">
+            <span class="badge">01 · 分類討論</span>
+            <h3 class="card__title">純淨發文區</h3>
+            <p class="card__text">依舞台直拍、團綜補檔、線下應援、周邊開箱分區瀏覽，告別無止境洗版，輕鬆找回精華安利文。</p>
+          </article>
+
+          <article class="card">
+            <span class="badge">02 · 即時互動</span>
+            <h3 class="card__title">主題聊天室</h3>
+            <p class="card__text">回歸單純分享追星日常與直播陪看討論，由秩序管理員每日輪值守護聊天氛圍。</p>
+          </article>
+
+          <article class="card">
+            <span class="badge">03 · 應援檔案</span>
+            <h3 class="card__title">個人應援主頁</h3>
+            <p class="card__text">客製化記錄你的本命成員、入坑原因與私藏物料連結，讓每一位新朋友都能快速認識你。</p>
+          </article>
+
+          <article class="card">
+            <span class="badge">04 · 精準交友</span>
+            <h3 class="card__title">同好契合推薦</h3>
+            <p class="card__text">根據本命成員與喜好物料類型，自動推薦頻率相近的 42 夥伴，不怕獨行孤單追星。</p>
+          </article>
+
+          <article class="card">
+            <span class="badge badge--danger">05 · 安全防護</span>
+            <h3 class="card__title">極端言論保護網</h3>
+            <p class="card__text">輸入與送出前即時比對人身攻擊、拉踩與黑稱關鍵字，主動跳出紅色規範警示並阻止衝突擴大。</p>
+          </article>
+
+          <article class="card" style="display: flex; flex-direction: column; justify-content: center; align-items: flex-start;">
+            <span class="badge">READY TO JOIN?</span>
+            <h3 class="card__title">想正式擁有個人 42 檔案嗎？</h3>
+            <p class="card__text" style="margin-bottom: 1.1rem;">體驗完下方兩個互動 Demo 後，歡迎前往完成粉絲知識小測驗並送出申請。</p>
+            <a href="contact.html" class="btn btn--primary btn--sm">前往入會註冊</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. 互動 Demo A：42 契合夥伴配對模擬器 -->
+    <section id="matcher-demo" class="section section--alt" aria-labelledby="matcher-heading">
+      <div class="container">
+        <header class="section__header">
+          <span class="section__eyebrow">INTERACTIVE DEMO A</span>
+          <h2 id="matcher-heading" class="section__title">42 契合夥伴配對模擬器</h2>
+          <p class="section__desc">
+            選出你的 TWS 本命與最愛看的物料類型，立即試算站內與你最合拍的模擬 42 夥伴！
+          </p>
+        </header>
+
+        <div class="card card--flat">
+          <form id="matcher-form">
+            <div class="form-group">
+              <label for="matcher-bias" class="form-label">1. 選擇你的本命成員<span class="form-required">*</span></label>
+              <select id="matcher-bias" name="bias" class="form-control">
+                <option value="shinyu">申惟 (SHINYU)</option>
+                <option value="dohoon">金道勳 (DOHOON)</option>
+                <option value="youngjae">崔英宰 (YOUNGJAE)</option>
+                <option value="hanjin">韓振 (HANJIN)</option>
+                <option value="jihoon">韓志薫 (JIHOON)</option>
+                <option value="kyungmin">李炅潣 (KYUNGMIN)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <span class="form-label">2. 勾選你最喜歡的物料類型（可複選）</span>
+              <div class="checkbox-grid">
+                <label class="choice-chip">
+                  <input type="checkbox" name="material" value="舞台直拍" checked>
+                  <span>舞台直拍</span>
+                </label>
+                <label class="choice-chip">
+                  <input type="checkbox" name="material" value="團綜節目" checked>
+                  <span>團綜節目</span>
+                </label>
+                <label class="choice-chip">
+                  <input type="checkbox" name="material" value="個人直播">
+                  <span>個人直播</span>
+                </label>
+                <label class="choice-chip">
+                  <input type="checkbox" name="material" value="應援周邊">
+                  <span>應援周邊</span>
+                </label>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn--primary">測出契合夥伴</button>
+          </form>
+
+          <div id="matcher-results" class="demo-output" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 互動 Demo B：極端言論即時檢測警示器 -->
+    <section id="moderation-demo" class="section" aria-labelledby="moderation-heading">
+      <div class="container">
+        <header class="section__header">
+          <span class="section__eyebrow">INTERACTIVE DEMO B</span>
+          <h2 id="moderation-heading" class="section__title">極端言論即時檢測警示器</h2>
+          <p class="section__desc">
+            輸入訊息或點選測試範例，親眼見證系統如何在不友善發言送出前進行攔截並提醒「違規可能禁言一天」。
+          </p>
+        </header>
+
+        <div class="card card--flat">
+          <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1.15rem;">
+            <button type="button" id="btn-sample-safe" class="btn btn--outline btn--sm">填入正向分享範例</button>
+            <button type="button" id="btn-sample-toxic" class="btn btn--outline btn--sm" style="border-color: var(--color-danger); color: var(--color-danger);">填入違規測試範例</button>
+          </div>
+
+          <form id="moderation-form">
+            <div class="form-group">
+              <label for="moderation-input" class="form-label">模擬聊天室／發文輸入框</label>
+              <textarea id="moderation-input" class="form-control" placeholder="試著輸入一段應援分享，或包含「滾出、廢物、糊團、蹭熱度、黑稱」等測試關鍵字來觀察系統警示反應..."></textarea>
+            </div>
+
+            <div id="moderation-alert" class="alert-box" role="alert" hidden></div>
+
+            <div style="margin-top: 1rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem;">
+              <button type="submit" id="moderation-submit" class="btn btn--primary">模擬送出訊息</button>
+              <span class="card__text" style="font-size: 0.88rem;">※ 本區為純前端即時偵測互動示範，訊息不會上傳伺服器。</span>
+            </div>
+          </form>
+
+          <div class="demo-output">
+            <h3 style="margin: 0 0 0.65rem; font-size: 1rem;">模擬聊天室即時對話串</h3>
+            <div id="moderation-feed" class="thread-feed" aria-live="polite">
+              <div class="thread-item">
+                <strong>蘇打汽水（站長）：</strong>歡迎試用言論保護機制！這裡只留下善意與真誠的 TWS 分享。
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2 class="footer-title">42club</h2>
+          <p style="margin: 0;">
+            專為韓國男團 TWS 粉絲（42）設計的單一粉籍純淨交流平台形象官網。守住秩序與禮貌，把時間留給喜歡 TWS 的快樂。
+          </p>
+        </div>
+        <div>
+          <h2 class="footer-title">網站導覽</h2>
+          <ul class="footer-links">
+            <li><a href="index.html">首頁</a></li>
+            <li><a href="team.html">專業團隊</a></li>
+            <li><a href="services.html">服務項目與 Demo</a></li>
+            <li><a href="contact.html">入會註冊與聯絡</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-title">快速入口</h2>
+          <ul class="footer-links">
+            <li><a href="services.html#matcher-demo">42 契合夥伴配對</a></li>
+            <li><a href="services.html#moderation-demo">極端言論警示體驗</a></li>
+            <li><a href="contact.html#contact-report">違規檢舉與申訴</a></li>
+            <li><a href="contact.html#faq">常見問題 FAQ</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 42club — Made by 42, for 42.</span>
+        <span>純原生 HTML5 + CSS3 + Vanilla JavaScript 建置</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
