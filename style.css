@@ -9,13 +9,14 @@
   --color-secondary: #1D4ED8;    /* 輔助色：深海應援藍 */
   --color-surface: #F8FAFC;      /* 基底色：雲朵冰白 */
 
-  /* 衍生文字、Hero 深色夜光與功能語意色 */
-  --color-hero-bg: #0F172A;      /* Hero 夜光深背景 & Footer 背景 */
-  --color-hero-card: #1E293B;    /* Hero 內部浮起深色卡片 */
+  /* 衍生文字、明亮淺色配置與功能語意色 */
+  --color-hero-bg: #E0F2FE;      /* Hero 明亮蘇打淺藍底 */
+  --color-hero-card: #FFFFFF;    /* Hero 內部浮起純白卡片 */
+  --color-footer-bg: #EFF6FF;    /* Footer 明亮淺藍底 */
   --color-card-bg: #FFFFFF;      /* 應援小卡白底 */
   --color-text: #0F172A;         /* 主要深色內文 */
   --color-text-muted: #475569;   /* 次要輔助說明文字 */
-  --color-text-light: #E2E8F0;   /* 深色背景用淺字 */
+  --color-text-light: #334155;   /* 次級導覽／頁尾深灰藍文字 */
   --color-border: #E2E8F0;       /* 卡片與輸入框細邊框 */
   --color-primary-soft: #E0F2FE; /* 蘇打天藍柔底 */
   --color-danger: #DC2626;       /* 違規／極端言論警示紅 */
@@ -142,9 +143,9 @@ a:hover {
   position: sticky;
   top: 0;
   z-index: 100;
-  background-color: rgba(15, 23, 42, 0.96);
+  background-color: rgba(255, 255, 255, 0.94);
   backdrop-filter: blur(10px);
-  border-bottom: 1px solid rgba(56, 189, 248, 0.2);
+  border-bottom: 1px solid var(--color-border);
 }
 
 .nav-bar {
@@ -160,14 +161,14 @@ a:hover {
   display: inline-flex;
   align-items: center;
   gap: 0.65rem;
-  color: #FFFFFF;
+  color: var(--color-text);
   font-weight: 800;
   font-size: 1.3rem;
   letter-spacing: 0.02em;
 }
 
 .brand-logo:hover {
-  color: var(--color-primary);
+  color: var(--color-secondary);
 }
 
 .brand-logo__mark {
@@ -181,7 +182,7 @@ a:hover {
   color: #FFFFFF;
   font-size: 0.95rem;
   font-weight: 900;
-  box-shadow: 0 0 14px rgba(56, 189, 248, 0.45);
+  box-shadow: 0 4px 12px rgba(56, 189, 248, 0.35);
 }
 
 .nav-toggle {
@@ -190,10 +191,10 @@ a:hover {
   justify-content: center;
   width: 44px;
   height: 44px;
-  border: 1px solid rgba(56, 189, 248, 0.35);
+  border: 1px solid var(--color-border);
   border-radius: 12px;
-  background-color: rgba(30, 41, 59, 0.8);
-  color: #FFFFFF;
+  background-color: var(--color-surface);
+  color: var(--color-text);
   cursor: pointer;
 }
 
@@ -215,15 +216,15 @@ a:hover {
   display: inline-block;
   padding: 0.55rem 1rem;
   border-radius: var(--radius-pill);
-  color: var(--color-text-light);
+  color: var(--color-text);
   font-weight: 600;
   font-size: 0.95rem;
   transition: background-color var(--transition-base), color var(--transition-base);
 }
 
 .nav-links a:hover {
-  background-color: rgba(56, 189, 248, 0.14);
-  color: var(--color-primary);
+  background-color: var(--color-primary-soft);
+  color: var(--color-secondary);
 }
 
 .nav-links a.active {
@@ -271,14 +272,14 @@ a:hover {
 }
 
 .btn--secondary {
-  background-color: rgba(255, 255, 255, 0.1);
-  border-color: var(--color-primary);
-  color: #FFFFFF;
+  background-color: #FFFFFF;
+  border-color: var(--color-secondary);
+  color: var(--color-secondary);
 }
 
 .btn--secondary:hover:not(:disabled) {
-  background-color: rgba(56, 189, 248, 0.18);
-  color: #FFFFFF;
+  background-color: var(--color-primary-soft);
+  color: var(--color-secondary);
 }
 
 .btn--outline {
@@ -310,9 +311,10 @@ a:hover {
 }
 
 .badge--glow {
-  background-color: rgba(56, 189, 248, 0.16);
-  color: var(--color-primary);
-  border: 1px solid rgba(56, 189, 248, 0.45);
+  background-color: #FFFFFF;
+  color: var(--color-secondary);
+  border: 1px solid rgba(56, 189, 248, 0.7);
+  box-shadow: 0 2px 10px rgba(56, 189, 248, 0.18);
 }
 
 .badge--danger {
@@ -322,15 +324,16 @@ a:hover {
 }
 
 /* ==========================================================================
-   Hero 主視覺區 & 內頁標頭
+   Hero 主視覺區 & 內頁標頭（全站明亮淺色底）
    ========================================================================== */
 .hero {
   background:
-    radial-gradient(circle at 18% 20%, rgba(56, 189, 248, 0.22), transparent 45%),
-    radial-gradient(circle at 82% 75%, rgba(29, 78, 216, 0.28), transparent 48%),
-    var(--color-hero-bg);
-  color: #FFFFFF;
+    radial-gradient(circle at 18% 20%, rgba(56, 189, 248, 0.25), transparent 45%),
+    radial-gradient(circle at 82% 75%, rgba(29, 78, 216, 0.1), transparent 48%),
+    linear-gradient(180deg, var(--color-hero-bg) 0%, var(--color-surface) 100%);
+  color: var(--color-text);
   padding: 4.5rem 0 5rem;
+  border-bottom: 1px solid var(--color-border);
 }
 
 .hero__grid {
@@ -345,16 +348,17 @@ a:hover {
   font-size: clamp(2rem, 4.2vw, 3.1rem);
   line-height: 1.22;
   font-weight: 900;
+  color: var(--color-text);
 }
 
 .hero__highlight {
-  color: var(--color-primary);
-  text-shadow: 0 0 24px rgba(56, 189, 248, 0.45);
+  color: var(--color-secondary);
+  text-shadow: 0 2px 14px rgba(56, 189, 248, 0.35);
 }
 
 .hero__subtitle {
   margin: 0 0 1.75rem;
-  color: var(--color-text-light);
+  color: var(--color-text-muted);
   font-size: 1.08rem;
 }
 
@@ -377,18 +381,20 @@ a:hover {
 .hero__trust-list li {
   padding: 0.4rem 0.85rem;
   border-radius: var(--radius-pill);
-  background-color: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(56, 189, 248, 0.25);
+  background-color: #FFFFFF;
+  border: 1px solid var(--color-border);
   font-size: 0.88rem;
-  color: #E0F2FE;
+  font-weight: 600;
+  color: var(--color-secondary);
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
 }
 
 .hero__visual-card {
   background-color: var(--color-hero-card);
-  border: 1px solid rgba(56, 189, 248, 0.3);
+  border: 1px solid var(--color-border);
   border-radius: var(--radius-card);
   padding: 1rem;
-  box-shadow: 0 20px 45px rgba(2, 6, 23, 0.55);
+  box-shadow: var(--shadow-card);
 }
 
 .hero__caption {
@@ -397,7 +403,7 @@ a:hover {
   align-items: center;
   margin-top: 0.85rem;
   font-size: 0.88rem;
-  color: var(--color-text-light);
+  color: var(--color-text-muted);
 }
 
 .page-banner {
@@ -931,10 +937,10 @@ textarea.form-control {
    頁尾 (Footer)
    ========================================================================== */
 .site-footer {
-  background-color: var(--color-hero-bg);
-  color: var(--color-text-light);
+  background-color: var(--color-footer-bg);
+  color: var(--color-text-muted);
   padding: 3rem 0 2rem;
-  border-top: 1px solid rgba(56, 189, 248, 0.2);
+  border-top: 1px solid var(--color-border);
 }
 
 .footer-grid {
@@ -946,7 +952,7 @@ textarea.form-control {
 
 .footer-title {
   margin: 0 0 0.75rem;
-  color: #FFFFFF;
+  color: var(--color-text);
   font-size: 1.05rem;
   font-weight: 800;
 }
@@ -960,22 +966,22 @@ textarea.form-control {
 }
 
 .footer-links a {
-  color: var(--color-text-light);
+  color: var(--color-text-muted);
 }
 
 .footer-links a:hover {
-  color: var(--color-primary);
+  color: var(--color-secondary);
 }
 
 .footer-bottom {
   padding-top: 1.5rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  border-top: 1px solid var(--color-border);
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 0.75rem;
   font-size: 0.88rem;
-  color: #94A3B8;
+  color: var(--color-text-muted);
 }
 
 /* ==========================================================================
@@ -1019,11 +1025,11 @@ textarea.form-control {
     right: 0;
     flex-direction: column;
     align-items: stretch;
-    background-color: var(--color-hero-bg);
+    background-color: #FFFFFF;
     padding: 1rem;
     border-radius: 0 0 16px 16px;
-    border-bottom: 1px solid rgba(56, 189, 248, 0.25);
-    box-shadow: 0 16px 32px rgba(2, 6, 23, 0.5);
+    border-bottom: 1px solid var(--color-border);
+    box-shadow: 0 16px 32px rgba(15, 23, 42, 0.12);
   }
 
   .nav-links.is-open {
