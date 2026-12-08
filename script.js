@@ -20,6 +20,12 @@
     const navList = document.getElementById("primary-nav");
     if (!toggleBtn || !navList) return;
 
+    const closeNav = function () {
+      navList.classList.remove("is-open");
+      toggleBtn.setAttribute("aria-expanded", "false");
+      toggleBtn.setAttribute("aria-label", "開啟導覽選單");
+    };
+
     toggleBtn.addEventListener("click", function () {
       const isOpen = navList.classList.toggle("is-open");
       toggleBtn.setAttribute("aria-expanded", String(isOpen));
@@ -27,16 +33,12 @@
     });
 
     navList.querySelectorAll("a").forEach(function (link) {
-      link.addEventListener("click", function () {
-        navList.classList.remove("is-open");
-        toggleBtn.setAttribute("aria-expanded", "false");
-      });
+      link.addEventListener("click", closeNav);
     });
 
     document.addEventListener("keydown", function (event) {
       if (event.key === "Escape" && navList.classList.contains("is-open")) {
-        navList.classList.remove("is-open");
-        toggleBtn.setAttribute("aria-expanded", "false");
+        closeNav();
         toggleBtn.focus();
       }
     });
@@ -230,13 +232,21 @@
         headerRow.style.marginBottom = "0.85rem";
 
         const avatar = document.createElement("div");
-        avatar.className = "avatar-frame avatar-frame--sm is-fallback";
+        avatar.className = "avatar-frame avatar-frame--sm";
+        const avatarImg = document.createElement("img");
+        avatarImg.src = "images/member-" + m.biasKey + ".png";
+        avatarImg.alt = m.biasName + " 代表頭像";
+        avatarImg.addEventListener("error", function () {
+          avatar.classList.add("is-fallback");
+        });
         const fallback = document.createElement("div");
         fallback.className = "media-fallback";
+        fallback.setAttribute("aria-hidden", "true");
         const titleSpan = document.createElement("span");
         titleSpan.className = "media-fallback__title";
         titleSpan.textContent = m.initials;
         fallback.appendChild(titleSpan);
+        avatar.appendChild(avatarImg);
         avatar.appendChild(fallback);
 
         const titleWrap = document.createElement("div");
@@ -364,10 +374,14 @@
         alertBox.appendChild(title);
         alertBox.appendChild(br);
         alertBox.appendChild(detail);
+        input.classList.add("is-invalid");
+        input.setAttribute("aria-invalid", "true");
         submitBtn.disabled = true;
         return false;
       }
 
+      input.classList.remove("is-invalid");
+      input.removeAttribute("aria-invalid");
       submitBtn.disabled = false;
       if (value.length > 0) {
         alertBox.hidden = false;
@@ -572,6 +586,7 @@
 
     const unlockRegistrationForm = function () {
       registerForm.classList.remove("is-locked");
+      registerForm.removeAttribute("inert");
       if (profileLockedNotice) profileLockedNotice.hidden = true;
       if (profileLockBadge) {
         profileLockBadge.className = "badge";
@@ -581,6 +596,7 @@
 
     const lockRegistrationForm = function () {
       registerForm.classList.add("is-locked");
+      registerForm.setAttribute("inert", "");
       if (profileLockedNotice) profileLockedNotice.hidden = false;
       if (profileLockBadge) {
         profileLockBadge.className = "badge badge--danger";
@@ -707,6 +723,8 @@
         saveQuizState(state);
         currentQuestions = drawRandomQuestions(3);
         renderQuestions();
+        statusBanner.className = "alert-box alert-box--info";
+        statusBanner.textContent = "冷卻期已結束，已重新抽取 3 題，請仔細作答！";
       }
 
       lockPanel.hidden = true;
@@ -724,16 +742,20 @@
         return;
       }
 
-      let allAnswered = true;
-      let wrongCount = 0;
+      const allAnswered = currentQuestions.every(function (q) {
+        return Boolean(quizForm.querySelector('input[name="quiz_q_' + q.id + '"]:checked'));
+      });
 
+      if (!allAnswered) {
+        statusBanner.className = "alert-box alert-box--warning";
+        statusBanner.textContent = "請先作答全部 3 題再送出驗證！";
+        return;
+      }
+
+      let wrongCount = 0;
       currentQuestions.forEach(function (q) {
         const fieldset = questionsBox.querySelector('[data-question-id="' + q.id + '"]');
         const checked = quizForm.querySelector('input[name="quiz_q_' + q.id + '"]:checked');
-        if (!checked) {
-          allAnswered = false;
-          return;
-        }
         fieldset.classList.remove("is-wrong", "is-correct");
         if (Number(checked.value) === q.answerIndex) {
           fieldset.classList.add("is-correct");
@@ -742,12 +764,6 @@
           wrongCount += 1;
         }
       });
-
-      if (!allAnswered) {
-        statusBanner.className = "alert-box alert-box--warning";
-        statusBanner.textContent = "請先作答全部 3 題再送出驗證！";
-        return;
-      }
 
       if (wrongCount === 0) {
         state.passed = true;

@@ -96,7 +96,7 @@
               請先完成左側「階段 A：42 粉絲知識驗證」，通過後表單將立即自動解鎖填寫。
             </div>
 
-            <form id="register-form" class="is-locked">
+            <form id="register-form" class="is-locked" inert>
               <div class="form-group">
                 <label for="reg-nickname" class="form-label">暱稱<span class="form-required">*</span></label>
                 <input type="text" id="reg-nickname" name="nickname" class="form-control" placeholder="例如：小藍雲朵" required>
@@ -146,10 +146,10 @@
               </div>
 
               <div class="form-group">
-                <label class="form-label">喜愛的物料分享連結（選填，供其他 42 觀看）</label>
+                <label for="reg-material-url-1" class="form-label">喜愛的物料分享連結（選填，供其他 42 觀看）</label>
                 <div id="material-url-list" class="url-list">
                   <div class="url-row">
-                    <input type="url" name="materialUrls" class="form-control" placeholder="https://www.youtube.com/watch?v=...">
+                    <input type="url" id="reg-material-url-1" name="materialUrls" class="form-control" placeholder="https://www.youtube.com/watch?v=...">
                   </div>
                 </div>
                 <button type="button" id="add-url-btn" class="btn btn--outline btn--sm" style="margin-top: 0.6rem;">＋ 再新增一筆物料連結</button>
