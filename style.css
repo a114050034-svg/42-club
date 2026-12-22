@@ -13,7 +13,7 @@
   --color-surface: #ADD8E6;      /* 整體網頁背景色：粉嫩晴空藍 */
 
   /* 衍生文字、#F0FFFF 框體與功能語意色 */
-  --color-hero-bg: #F0FFFF;      /* Hero 上緣漸層亮色 */
+  --color-hero-bg: #ADD8E6;      /* Hero 純色背景：粉嫩晴空藍 */
   --color-hero-card: #F0FFFF;    /* Hero 展示框背景 */
   --color-footer-bg: rgba(240, 255, 255, 0.55); /* Footer 柔和冰藍底 */
   --color-card-bg: #F0FFFF;      /* 卡片與框體：冰晶淺青白 */
@@ -344,10 +344,7 @@ a:hover {
    Hero 主視覺區 & 內頁標頭（全站明亮淺色底）
    ========================================================================== */
 .hero {
-  background:
-    radial-gradient(circle at 18% 20%, rgba(56, 189, 248, 0.25), transparent 45%),
-    radial-gradient(circle at 82% 75%, rgba(29, 78, 216, 0.1), transparent 48%),
-    linear-gradient(180deg, var(--color-hero-bg) 0%, var(--color-surface) 100%);
+  background-color: var(--color-hero-bg);
   color: var(--color-text);
   padding: 4.5rem 0 5rem;
   border-bottom: 1px solid var(--color-border);
@@ -428,7 +425,7 @@ a:hover {
 }
 
 .page-banner {
-  background: linear-gradient(180deg, #F0FFFF 0%, var(--color-surface) 100%);
+  background-color: var(--color-surface);
   padding: 3.25rem 0 2.25rem;
   border-bottom: 1px solid var(--color-border);
   text-align: center;
