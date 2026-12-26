@@ -120,7 +120,7 @@ a:hover {
   inset: 0;
   background-image: url("images/tws_members.avif");
   background-size: cover;
-  background-position: center;
+  background-position: center 15%;
   background-repeat: no-repeat;
   opacity: 0.18;
   pointer-events: none;
