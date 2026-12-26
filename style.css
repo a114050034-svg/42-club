@@ -607,6 +607,41 @@ a:hover {
   color: var(--color-text-muted);
 }
 
+/* 推薦必看影片卡片 */
+.video-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.video-thumb-link {
+  display: block;
+  position: relative;
+  margin-bottom: 1rem;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.video-play-badge {
+  position: absolute;
+  right: 0.7rem;
+  bottom: 0.7rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.3rem 0.75rem;
+  border-radius: var(--radius-pill);
+  background-color: rgba(15, 23, 42, 0.84);
+  color: #FFFFFF;
+  font-size: 0.78rem;
+  font-weight: 700;
+  backdrop-filter: blur(4px);
+}
+
+.video-card__footer {
+  margin-top: auto;
+  padding-top: 1rem;
+}
+
 /* 成員快覽應援小卡 */
 .member-pill-card {
   display: flex;
