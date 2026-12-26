@@ -107,8 +107,8 @@
     <nav aria-label="主要導覽">
       <ul id="primary-nav" class="nav-links">
         <li><a href="index.html">首頁</a></li>
-        <li><a href="team.html">專業團隊</a></li>
         <li><a href="services.html">服務項目</a></li>
+        <li><a href="team.html">專業團隊</a></li>
         <li><a href="contact.html">聯絡方式</a></li>
       </ul>
     </nav>
@@ -121,11 +121,12 @@
 ### 3.2 四頁 `<main>` 內之 `<section>` 區塊階層拆解
 
 #### Page 1：`index.html`（首頁）
-1. `<section class="hero">`：明亮蘇打淺藍背景，包含 `TWS × 42 ONLY` 徽章、`247withus！` 主標語、核心訴求簡述、Primary CTA（`contact.html`）＋ Secondary CTA（`services.html`）、三大保障標籤，以及 `<aside class="hero__visual-card">` 團體照展示框。
-2. `<section class="section">`（6 位成員圓形快覽）：以 `.grid--6` 展示申惟、金道勳、崔英宰、韓振、韓志薫、李炅潣圓形應援卡，點擊攜帶 `?member=<key>#matcher-demo` 導向 `services.html`。
-3. `<section class="section section--alt">`（入會 3 步驟導覽）：`.grid--3` 呈現 Step 01（知識驗證與公約）→ Step 02（建立 42 小卡）→ Step 03（配對同好與純淨交流）。
-4. `<section class="section">`（社群紅線公約懶人包）：條列四大禁止行為（跨團拉踩、人身攻擊、惡意黑稱造謠、洗版廣告）＋ `.penalty-banner` 警示「違規帳號可能面臨禁言一天以上處置」。
-5. `<section class="section section--alt">`（精選正向討論預覽）：`.grid--3` 呈現 3 張模擬正向討論卡片，底部附 CTA 前往 `services.html`。
+1. `<section class="hero">`：明亮粉藍背景，包含 `TWS × 42 ONLY` 徽章、`247withus！` 主標語、核心訴求簡述、Primary CTA（`contact.html`）＋ Secondary CTA（`services.html`）、三大保障標籤，以及 `<aside class="hero__visual-card">` 團體照展示框。
+2. `<section id="about-tws" class="section section--alt">`（認識 TWS 團體介紹）：`.grid--3` 介紹團名含義（Twenty Four Seven With Us）、專屬 Boyhood Pop 曲風與出道背景（2024.01.22《Sparkling Blue》/ PLEDIS / 粉絲名 42），協助吸引非粉認識團體。
+3. `<section id="members-intro" class="section">`（6 位成員簡介與應援小卡）：以 `.grid--3` 展示申惟、金道勳、崔英宰、韓振、韓志薫、李炅潣圓形照片、國籍與擔當徽章及魅力簡介，按鈕攜帶 `?member=<key>#matcher-demo` 導向 `services.html`。
+4. `<section class="section section--alt">`（入會 3 步驟導覽）：`.grid--3` 呈現 Step 01（知識驗證與公約）→ Step 02（建立 42 小卡）→ Step 03（配對同好與純淨交流）。
+5. `<section class="section">`（社群紅線公約懶人包）：條列四大禁止行為（跨團拉踩、人身攻擊、惡意黑稱造謠、洗版廣告）＋ `.penalty-banner` 警示「違規帳號可能面臨禁言一天以上處置」。
+6. `<section class="section section--alt">`（精選正向討論預覽）：`.grid--3` 呈現 3 張模擬正向討論卡片，底部附 CTA 前往 `services.html`。
 
 #### Page 2：`team.html`（專業團隊）
 1. `<section class="page-banner">`：團隊理念導言（創辦人同為 42，嚴選有禮貌守規章粉絲共同巡邏）。

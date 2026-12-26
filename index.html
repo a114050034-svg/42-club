@@ -25,8 +25,8 @@
       <nav aria-label="主要導覽">
         <ul id="primary-nav" class="nav-links">
           <li><a href="index.html" class="active" aria-current="page">首頁</a></li>
-          <li><a href="team.html">專業團隊</a></li>
           <li><a href="services.html">服務項目</a></li>
+          <li><a href="team.html">專業團隊</a></li>
           <li><a href="contact.html">聯絡方式</a></li>
         </ul>
       </nav>
@@ -75,88 +75,181 @@
       </div>
     </section>
 
-    <!-- 2. TWS 六位成員圓形應援頭像快覽區 -->
-    <section class="section" aria-labelledby="members-heading">
+    <!-- 2. 認識 TWS 團體介紹區（吸引非粉與新朋友入門） -->
+    <section id="about-tws" class="section section--alt" aria-labelledby="about-tws-heading">
       <div class="container">
         <header class="section__header">
-          <span class="section__eyebrow">FIND YOUR BIAS MATE</span>
-          <h2 id="members-heading" class="section__title">點選你的本命成員，立即模擬配對 42</h2>
+          <span class="section__eyebrow">WHO IS TWS?</span>
+          <h2 id="about-tws-heading" class="section__title">認識 TWS：無時無刻陪在你身邊的 Boyhood Pop 男團</h2>
           <p class="section__desc">
-            無論你是剛被舞台圈粉的新 42，還是熟知所有團綜物料的資深粉絲，都能找到頻率相同的聊天夥伴。
+            第一次聽說 TWS 嗎？不用擔心還沒跟上所有進度，花 1 分鐘就能認識這支用清爽音樂治癒日常的六人男子團體！
           </p>
         </header>
 
-        <div class="grid grid--6">
-          <a href="services.html?member=shinyu#matcher-demo" class="member-pill-card">
-            <div class="avatar-frame avatar-frame--sm">
+        <div class="grid grid--3">
+          <article class="card">
+            <span class="badge">團名含義</span>
+            <h3 class="card__title">Twenty Four Seven With Us</h3>
+            <p class="card__text">
+              團名「TWS（투어스）」讀作「Two-us」，是英文 <strong>TWENTY FOUR SEVEN WITH US</strong> 的縮寫，象徵「一天 24 小時、一週 7 天，不論何時都與你在一起」，用正向能量陪伴大家度過每個日常時刻。
+            </p>
+          </article>
+
+          <article class="card">
+            <span class="badge">專屬音樂風格</span>
+            <h3 class="card__title">Boyhood Pop（少年流行音樂）</h3>
+            <p class="card__text">
+              不同於強烈暗黑曲風，TWS 主打自然、不刻意修飾的「Boyhood Pop」，以明亮清涼的旋律與真誠歌詞，喚醒日常生活中的單純美好與青春共鳴，非常適合作為 K-POP 入門第一團。
+            </p>
+          </article>
+
+          <article class="card">
+            <span class="badge">出道與團隊背景</span>
+            <h3 class="card__title">2024.01.22《Sparkling Blue》出道</h3>
+            <p class="card__text">
+              由 PLEDIS 娛樂於 2024 年推出（SEVENTEEN 師弟團），共 6 位成員（5 位韓國籍、1 位中國籍）。官方粉絲名「<strong>42（SAI）</strong>」代表在每段日常裡與 TWS 緊密相伴的好朋友。
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. TWS 六位成員簡介與應援小卡 -->
+    <section id="members-intro" class="section" aria-labelledby="members-heading">
+      <div class="container">
+        <header class="section__header">
+          <span class="section__eyebrow">MEET THE 6 MEMBERS</span>
+          <h2 id="members-heading" class="section__title">認識六位成員，找到最吸引你的那一位</h2>
+          <p class="section__desc">
+            每位成員都有鮮明又反差的魅力！看完簡介後，點選任一成員小卡就能直接前往配對喜愛同位成員的 42 夥伴。
+          </p>
+        </header>
+
+        <div class="grid grid--3">
+          <article class="card team-card">
+            <div class="avatar-frame">
               <img src="images/member-shinyu.png" alt="申惟 SHINYU 個人應援照">
               <div class="media-fallback" aria-hidden="true">
                 <span class="media-fallback__title">SY</span>
               </div>
             </div>
-            <span class="member-pill-card__name">申惟</span>
-            <span class="member-pill-card__role">SHINYU · 隊長</span>
-          </a>
+            <h3 class="card__title">申惟 SHINYU</h3>
+            <div class="team-card__meta">
+              <span class="badge">韓國籍</span>
+              <span class="badge">隊長 · 副饒舌</span>
+            </div>
+            <p class="card__text" style="margin-bottom: 1.1rem; text-align: left;">
+              漢字正名申晶㬊，身為團隊裡穩重可靠的隊長，舞台上擁有俐落氣場與清晰饒舌聲線，私下卻常流露溫柔反差的微笑，特別容易讓路人一眼記住。
+            </p>
+            <div class="team-card__schedule">
+              <a href="services.html?member=shinyu#matcher-demo" class="btn btn--outline btn--sm">配對申惟同擔夥伴</a>
+            </div>
+          </article>
 
-          <a href="services.html?member=dohoon#matcher-demo" class="member-pill-card">
-            <div class="avatar-frame avatar-frame--sm">
+          <article class="card team-card">
+            <div class="avatar-frame">
               <img src="images/member-dohoon.png" alt="金道勳 DOHOON 個人應援照">
               <div class="media-fallback" aria-hidden="true">
                 <span class="media-fallback__title">DH</span>
               </div>
             </div>
-            <span class="member-pill-card__name">金道勳</span>
-            <span class="member-pill-card__role">DOHOON · 中心位</span>
-          </a>
+            <h3 class="card__title">金道勳 DOHOON</h3>
+            <div class="team-card__meta">
+              <span class="badge">韓國籍</span>
+              <span class="badge">領唱 · 領舞 · 中心位</span>
+            </div>
+            <p class="card__text" style="margin-bottom: 1.1rem; text-align: left;">
+              兼備清爽嗓音與搶眼舞台表現力的中心位成員，無論副歌段落或鏡頭特寫都充滿青春張力，是許多新朋友看過一次打歌舞台就會好奇搜尋的名字。
+            </p>
+            <div class="team-card__schedule">
+              <a href="services.html?member=dohoon#matcher-demo" class="btn btn--outline btn--sm">配對道勳同擔夥伴</a>
+            </div>
+          </article>
 
-          <a href="services.html?member=youngjae#matcher-demo" class="member-pill-card">
-            <div class="avatar-frame avatar-frame--sm">
+          <article class="card team-card">
+            <div class="avatar-frame">
               <img src="images/member-youngjae.png" alt="崔英宰 YOUNGJAE 個人應援照">
               <div class="media-fallback" aria-hidden="true">
                 <span class="media-fallback__title">YJ</span>
               </div>
             </div>
-            <span class="member-pill-card__name">崔英宰</span>
-            <span class="member-pill-card__role">YOUNGJAE · 主唱</span>
-          </a>
+            <h3 class="card__title">崔英宰 YOUNGJAE</h3>
+            <div class="team-card__meta">
+              <span class="badge">韓國籍</span>
+              <span class="badge">主唱</span>
+            </div>
+            <p class="card__text" style="margin-bottom: 1.1rem; text-align: left;">
+              隊內的核心主唱，以乾淨透亮且穩定的現場歌聲聞名，高音段落總能唱出少年感特有的清澈情緒，極適合喜歡聽人聲與現場開麥的聽眾。
+            </p>
+            <div class="team-card__schedule">
+              <a href="services.html?member=youngjae#matcher-demo" class="btn btn--outline btn--sm">配對英宰同擔夥伴</a>
+            </div>
+          </article>
 
-          <a href="services.html?member=hanjin#matcher-demo" class="member-pill-card">
-            <div class="avatar-frame avatar-frame--sm">
+          <article class="card team-card">
+            <div class="avatar-frame">
               <img src="images/member-hanjin.png" alt="韓振 HANJIN 個人應援照">
               <div class="media-fallback" aria-hidden="true">
                 <span class="media-fallback__title">HJ</span>
               </div>
             </div>
-            <span class="member-pill-card__name">韓振</span>
-            <span class="member-pill-card__role">HANJIN · 副唱</span>
-          </a>
+            <h3 class="card__title">韓振 HANJIN</h3>
+            <div class="team-card__meta">
+              <span class="badge">中國籍</span>
+              <span class="badge">副唱 · 門面</span>
+            </div>
+            <p class="card__text" style="margin-bottom: 1.1rem; text-align: left;">
+              團隊中唯一的中國籍成員，擁有精緻清秀的門面外貌與細膩溫和的性格，在舞台與綜藝裡認真投入的模樣讓許多海外與華語圈觀眾倍感親切。
+            </p>
+            <div class="team-card__schedule">
+              <a href="services.html?member=hanjin#matcher-demo" class="btn btn--outline btn--sm">配對韓振同擔夥伴</a>
+            </div>
+          </article>
 
-          <a href="services.html?member=jihoon#matcher-demo" class="member-pill-card">
-            <div class="avatar-frame avatar-frame--sm">
+          <article class="card team-card">
+            <div class="avatar-frame">
               <img src="images/member-jihoon.png" alt="韓志薫 JIHOON 個人應援照">
               <div class="media-fallback" aria-hidden="true">
                 <span class="media-fallback__title">JH</span>
               </div>
             </div>
-            <span class="member-pill-card__name">韓志薫</span>
-            <span class="member-pill-card__role">JIHOON · 主舞</span>
-          </a>
+            <h3 class="card__title">韓志薫 JIHOON</h3>
+            <div class="team-card__meta">
+              <span class="badge">韓國籍</span>
+              <span class="badge">主舞 · 領唱</span>
+            </div>
+            <p class="card__text" style="margin-bottom: 1.1rem; text-align: left;">
+              具備出色節奏感與俐落控制力的主舞，同時擁有溫暖穩定的領唱聲線，燦爛笑容與充滿感染力的練習室片段常讓人越看越喜歡。
+            </p>
+            <div class="team-card__schedule">
+              <a href="services.html?member=jihoon#matcher-demo" class="btn btn--outline btn--sm">配對志薫同擔夥伴</a>
+            </div>
+          </article>
 
-          <a href="services.html?member=kyungmin#matcher-demo" class="member-pill-card">
-            <div class="avatar-frame avatar-frame--sm">
+          <article class="card team-card">
+            <div class="avatar-frame">
               <img src="images/member-kyungmin.png" alt="李炅潣 KYUNGMIN 個人應援照">
               <div class="media-fallback" aria-hidden="true">
                 <span class="media-fallback__title">KM</span>
               </div>
             </div>
-            <span class="member-pill-card__name">李炅潣</span>
-            <span class="member-pill-card__role">KYUNGMIN · 忙內</span>
-          </a>
+            <h3 class="card__title">李炅潣 KYUNGMIN</h3>
+            <div class="team-card__meta">
+              <span class="badge">韓國籍</span>
+              <span class="badge">主唱 · 忙內</span>
+            </div>
+            <p class="card__text" style="margin-bottom: 1.1rem; text-align: left;">
+              年紀最小卻實力紮實的可愛忙內主唱，明亮活潑的氣息和自然真實的反應替團隊注入滿滿活力，總能在各種物料裡帶給觀眾好心情。
+            </p>
+            <div class="team-card__schedule">
+              <a href="services.html?member=kyungmin#matcher-demo" class="btn btn--outline btn--sm">配對炅潣同擔夥伴</a>
+            </div>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- 3. 入會 3 步驟導覽 -->
+    <!-- 4. 入會 3 步驟導覽 -->
     <section class="section section--alt" aria-labelledby="steps-heading">
       <div class="container">
         <header class="section__header">
@@ -297,8 +390,8 @@
           <h2 class="footer-title">網站導覽</h2>
           <ul class="footer-links">
             <li><a href="index.html">首頁</a></li>
-            <li><a href="team.html">專業團隊</a></li>
             <li><a href="services.html">服務項目與 Demo</a></li>
+            <li><a href="team.html">專業團隊</a></li>
             <li><a href="contact.html">入會註冊與聯絡</a></li>
           </ul>
         </div>
